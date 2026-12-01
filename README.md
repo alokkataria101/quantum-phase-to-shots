@@ -17,6 +17,22 @@ $$P(x_1, x_2, \dots, x_n) = \prod_{k=1}^{n} \left[\cos^2\!\left(\frac{\phi_k}{2}
 
 ## Setup & Run
 ```bash
-pip install -r requirements.txt
+# Create a virtual environment
+python3 -m venv .venv
+
+# Activate the virtual environment
+source .venv/bin/activate
+
+# Install dependencies
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+# Run the demo
 python phase_shots_demo.py
+```
+
+When finished, deactivate the virtual environment:
+
+```bash
+deactivate
 ```
