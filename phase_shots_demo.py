@@ -37,13 +37,13 @@ def build_circuit(phis: list[float]) -> QuantumCircuit:
 
 
 def compare_with_shots(label: str, phis: list[float], shots: int = 1000) -> None:
-    """Print formula probabilities, exact statevector probabilities, and shot counts."""
+    """Compare exact probabilities with an unseeded simulator shot sample."""
     qc = build_circuit(phis)
     sv = Statevector.from_instruction(qc)
 
     expected_probs = formula_probabilities(phis)
     sim_probs = sv.probabilities_dict()
-    counts = sv.sample_counts(shots=shots, seed=42)
+    counts = sv.sample_counts(shots=shots)
 
     print(f"\n=== {label} | phases = {[round(float(p), 4) for p in phis]} | shots = {shots} ===")
     print(f"{'Bits':<6} {'Formula P':<11} {'Sim P':<11} {'Expected Shots':<15} {'Actual Shots':<13}")
