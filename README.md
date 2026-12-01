@@ -19,3 +19,4 @@ $$P(x_1, x_2, \dots, x_n) = \prod_{k=1}^{n} \left[\cos^2\!\left(\frac{\phi_k}{2}
 ```bash
 pip install -r requirements.txt
 python phase_shots_demo.py
+```
